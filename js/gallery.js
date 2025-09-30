@@ -82,3 +82,19 @@ const galleryMarkUp = images.map(image => {
 
 
 gallertList.insertAdjacentHTML('beforeend', galleryMarkUp);
+
+gallertList.addEventListener('click', (event) => {
+    const linkElement = event.target.closest('.gallery-link');
+
+    if (linkElement) {
+        event.preventDefault();
+    }
+
+    const clickedElement = event.target;
+
+    if (clickedElement.classList.contains('gallery-image')) {
+        const largeImgUrl = clickedElement.dataset.source;
+        console.log(`Large Img URL: ${largeImgUrl}`)
+    }
+})
+
