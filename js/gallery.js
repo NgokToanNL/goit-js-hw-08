@@ -84,17 +84,18 @@ const galleryMarkUp = images.map(image => {
 gallertList.insertAdjacentHTML('beforeend', galleryMarkUp);
 
 gallertList.addEventListener('click', (event) => {
-    const linkElement = event.target.closest('.gallery-link');
-
-    if (linkElement) {
         event.preventDefault();
-    }
 
     const clickedElement = event.target;
+    const largeImgUrl = clickedElement.dataset.source;
 
     if (clickedElement.classList.contains('gallery-image')) {
-        const largeImgUrl = clickedElement.dataset.source;
+        const instance = basicLightbox.create(
+            `<img src="${largeImgUrl}"></img>`
+        )
+        instance.show();
         console.log(`Large Img URL: ${largeImgUrl}`)
     }
+    
 })
 
